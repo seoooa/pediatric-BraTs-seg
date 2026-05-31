@@ -10,7 +10,7 @@ Pediatric brain tumor segmentation is constrained by severe data scarcity, high 
 
 ## Overview
 
-The proposed model conditions a BraTS-style nnU-Net segmentation pipeline on anatomical priors derived from SynthSeg 2.0. The anatomical information is injected through a modified SPADE module, allowing the decoder to use spatial neuroanatomical context while preserving MRI appearance modeling in the encoder.
+The proposed model conditions a nnU-Net segmentation pipeline on anatomical priors derived from SynthSeg 2.0. The anatomical information is injected through a modified SPADE module, allowing the decoder to use spatial neuroanatomical context while preserving MRI appearance modeling in the encoder.
 
 The released implementation includes:
 
@@ -159,26 +159,3 @@ python evaluate.py \
 ```
 
 The `BraTS-2023-Metrics-main/` directory contains the lesion-wise metric implementation used for BraTS-style reporting.
-
-## Notes
-
-- SynthSeg 2.0 is not included in this repository and must be run separately to generate anatomical priors.
-- Private datasets, checkpoints, preprocessed arrays, predictions, and logs should remain outside git.
-- This release keeps the proposed model path and the utilities needed to reproduce the main anatomy-conditioned workflow.
-
-## Citation
-
-Please cite the paper if you use this code:
-
-```bibtex
-@article{spatially_conditioned_pediatric_brain_tumor_segmentation,
-  title   = {Spatially Conditioned Deep Learning for Pediatric Brain Tumor Segmentation},
-  author  = {TBD},
-  journal = {TBD},
-  year    = {TBD}
-}
-```
-
-## Acknowledgements
-
-This code builds on components from NVIDIA nnU-Net-style BraTS examples, MONAI, PyTorch Lightning, NVIDIA DALI, and BraTS lesion-wise evaluation utilities.
