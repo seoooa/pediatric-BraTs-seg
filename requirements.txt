@@ -1,0 +1,28 @@
+# Core deep-learning stack
+# Keep torch below 2.11 to avoid pulling newer CUDA builds on systems with older drivers.
+torch>=2.1,<2.11
+pytorch-lightning>=2.0,<3.0
+torchmetrics>=1.2,<2.0
+monai>=1.3,<1.6
+torchsummary>=1.5.1
+rich>=13.0
+
+# NVIDIA DALI is used by data_loading/dali_loader.py.
+# This default targets CUDA 12.x environments.
+# If your CUDA/PyTorch stack requires another DALI build, replace this line accordingly.
+nvidia-dali-cuda120
+
+# Medical image IO, preprocessing, and evaluation
+nibabel>=5.1,<6.0
+numpy>=1.24,<2.0
+scipy>=1.11,<2.0
+scikit-image>=0.21,<1.0
+scikit-learn>=1.3,<2.0
+pandas>=1.5,<3.0
+connected-components-3d>=3.12.1
+joblib>=1.3,<2.0
+tqdm>=4.65,<5.0
+matplotlib>=3.7,<4.0
+
+# The code imports `dllogger`; install NVIDIA's implementation, not the unrelated PyPI namesake.
+git+https://github.com/NVIDIA/dllogger.git
